@@ -191,17 +191,10 @@ export const LinkTag = connect(function LinkTag(props: {
     let queryParameters = props.params || undefined;
 
     if (dataStack) {
-      const dataContextParameters = getDataContextParameters(
-        basicObjOrLink,
-        dataStack
-      );
-
-      if (dataContextParameters) {
-        queryParameters = {
-          ...dataContextParameters,
-          ...queryParameters,
-        };
-      }
+      queryParameters = {
+        ...getDataContextParameters(basicObjOrLink, dataStack),
+        ...queryParameters,
+      };
     }
 
     return queryParameters;

@@ -129,6 +129,6 @@ export class BasicLink {
   }
 }
 
-export interface ExternalLink extends BasicLink {
+interface ExternalLink extends BasicLink {
   url(): string;
 }

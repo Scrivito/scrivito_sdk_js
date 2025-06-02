@@ -89,7 +89,7 @@ async function navigateToTarget(
     if (!isBasicTarget(basicTarget)) return;
 
     return basicNavigateTo(
-      await loadRoutingTarget(basicTarget, options),
+      await getRoutingTarget(basicTarget, options),
       callId
     );
   } catch (e) {
@@ -140,12 +140,12 @@ function assertNoParametersConflict(
   });
 }
 
-async function loadRoutingTarget(
+async function getRoutingTarget(
   basicTarget: BasicObj | BasicLink,
   options: { queryParameters?: QueryParameters; hash: Hash }
 ) {
   const routingTarget = await load(() =>
-    getRoutingTarget(basicTarget, options.queryParameters, options.hash)
+    extractRoutingTarget(basicTarget, options.queryParameters, options.hash)
   );
 
   if (!routingTarget) {
@@ -172,34 +172,39 @@ function getNavigateToOptions(options: Options | undefined) {
   };
 }
 
-function getRoutingTarget(
+function extractRoutingTarget(
   target: BasicObj | BasicLink,
   query: QueryParameters | undefined,
   hash: Hash
 ): RoutingTarget | undefined {
   if (target instanceof BasicLink) {
-    return getRoutingTargetFromLink(target, query, hash);
+    return extractRoutingTargetForLink(target, query, hash);
   }
 
   return { objId: target.id(), query, hash };
 }
 
-function getRoutingTargetFromLink(
+function extractRoutingTargetForLink(
   link: BasicLink,
-  query: QueryParameters | undefined,
-  hash: Hash
+  queryParameters: QueryParameters | undefined,
+  hashToApply: Hash
 ): RoutingTarget | undefined {
-  if (link.isExternal()) return { url: link.url() };
+  if (link.isExternal()) {
+    const url = link.url();
+    assertAbsoluteUrl(url);
 
-  const obj = link.obj();
-  const objId = obj instanceof BasicObj ? obj.id() : link.objId();
-  if (!objId) return;
+    return { url };
+  }
 
-  return {
-    objId,
-    query: !isEmpty(query) ? query : link.queryParameters(),
-    hash: hash || link.hash(),
-  };
+  const hash = hashToApply || link.hash();
+  const query =
+    queryParameters && !isEmpty(queryParameters)
+      ? queryParameters
+      : link.queryParameters();
+
+  const linkObj = link.obj();
+  const objId = linkObj instanceof BasicObj ? linkObj.id() : link.objId();
+  return objId ? { objId, query, hash } : undefined;
 }
 
 function assertAbsoluteUrl(url: string) {
