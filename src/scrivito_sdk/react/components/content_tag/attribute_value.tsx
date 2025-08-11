@@ -247,29 +247,35 @@ function renderPropsForString(
     ? field.getHtmlDiffContent(getComparisonRange())
     : undefined;
 
-  const placeholders = dataContextContainer?.placeholders;
-  const dataStack = dataContextContainer?.dataStack;
-
   if (diffContent) {
-    return {
-      dangerouslySetInnerHTML: {
-        __html: replacePlaceholdersWithData(diffContent, {
-          placeholders,
-          dataStack,
-          transform: escape,
-        }),
-      },
-    };
+    return renderPropsForStringWithPlaceholders(
+      diffContent,
+      dataContextContainer
+    );
   }
 
   return (
-    customChildren ?? {
-      children: replacePlaceholdersWithData(field.get(), {
+    customChildren ??
+    renderPropsForStringWithPlaceholders(field.get(), dataContextContainer)
+  );
+}
+
+function renderPropsForStringWithPlaceholders(
+  content: string,
+  dataContextContainer?: DataContextContainer
+) {
+  const placeholders = dataContextContainer?.placeholders;
+  const dataStack = dataContextContainer?.dataStack;
+
+  return {
+    dangerouslySetInnerHTML: {
+      __html: replacePlaceholdersWithData(content, {
         placeholders,
         dataStack,
+        transform: escape,
       }),
-    }
-  );
+    },
+  };
 }
 
 function renderPropsForNumber(field: BasicField<'integer' | 'float'>) {
