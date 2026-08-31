@@ -3,7 +3,8 @@ import { getConfiguration } from 'scrivito_sdk/app_support/configure';
 export async function checkIfTrustedOrigin(origin: string): Promise<boolean> {
   if (
     origin === window.location.origin ||
-    originMatches(origin, 'https://*.scrivito.com')
+    originMatches(origin, 'https://*.scrivito.com') ||
+    originMatches(origin, 'https://*.justrelate.com')
   ) {
     return true;
   }

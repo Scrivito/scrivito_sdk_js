@@ -13,6 +13,8 @@ export { ContentTag } from 'scrivito_sdk/react/components/content_tag';
 export type { ContentTagProps } from 'scrivito_sdk/react/components/content_tag';
 export { CurrentPage } from 'scrivito_sdk/react/components/current_page';
 export { Extensions } from 'scrivito_sdk/react/components/extensions';
+export { Dam } from 'scrivito_sdk/react/components/dam';
+export { DamImageSelector } from 'scrivito_sdk/react/components/dam_image_selector';
 export { ImageTag } from 'scrivito_sdk/react/components/image_tag';
 export { AttributeValue } from 'scrivito_sdk/react/components/content_tag/attribute_value';
 export type { AttributeValueProps } from 'scrivito_sdk/react/components/content_tag/attribute_value';

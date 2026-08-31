@@ -1,4 +1,3 @@
-// experimental, no unit tests cover this module
 export interface SelectedObjMessage {
   type: 'ScrivitoSelectedObj';
   objId: string | null;

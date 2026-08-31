@@ -42,8 +42,11 @@ export {
   getObjData,
   createObjData,
   clearObjDataCache,
+  objDataFor,
 } from 'scrivito_sdk/data/obj_data_store';
 export { ObjData, configureForLazyWidgets } from 'scrivito_sdk/data/obj_data';
+export { registerObjWriteHook } from 'scrivito_sdk/data/obj_write_tracker';
+export type { ObjWriteHook } from 'scrivito_sdk/data/obj_write_tracker';
 export {
   diffObjJson,
   diffWidgetJson,

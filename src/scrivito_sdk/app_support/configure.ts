@@ -140,6 +140,7 @@ interface BaseConfiguration {
 }
 
 let configDeferred = new Deferred<Configuration>();
+let currentConfiguration: Configuration | undefined;
 
 /** @public */
 export function configure(configuration: Configuration): void;
@@ -221,18 +222,24 @@ export function getConfiguration(): Promise<Configuration> {
   return configDeferred.promise;
 }
 
+export function tryGetConfiguration(): Configuration | undefined {
+  return currentConfiguration;
+}
+
 // exported for test purpose only
 export function setConfiguration(configuration: Configuration): void {
   if (!configDeferred.isPending()) {
     throw new ScrivitoError('Scrivito.configure has already been called.');
   }
 
+  currentConfiguration = configuration;
   configDeferred.resolve(configuration);
 }
 
 // For test purpose only
 export function resetConfiguration(): void {
   configDeferred = new Deferred();
+  currentConfiguration = undefined;
   clientConfig.reset();
 }
 

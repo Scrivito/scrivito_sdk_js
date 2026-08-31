@@ -46,6 +46,8 @@ export {
   ChildListTag,
   ContentTag,
   CurrentPage,
+  Dam as unstable_Dam,
+  DamImageSelector as unstable_DamImageSelector,
   Extensions,
   ImageTag,
   InPlaceEditingOff,

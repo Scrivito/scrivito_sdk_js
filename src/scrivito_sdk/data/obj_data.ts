@@ -20,6 +20,7 @@ import {
 import { isUsingInMemoryTenant } from 'scrivito_sdk/data/in_memory_tenant';
 import { ObjJsonPatch, patchObjJson } from 'scrivito_sdk/data/obj_patch';
 import { objReplicationPool } from 'scrivito_sdk/data/obj_replication_pool';
+import { notifyObjWrite } from 'scrivito_sdk/data/obj_write_tracker';
 import { failIfPerformanceConstraint } from 'scrivito_sdk/data/performance_constraint';
 import { getPublishedWriteHandler } from 'scrivito_sdk/data/published_write_handler';
 import {
@@ -27,6 +28,7 @@ import {
   LoadableData,
   createLoadableCollection,
   load,
+  loadableWithDefault,
 } from 'scrivito_sdk/loadable';
 import { StateReader, failIfFrozen } from 'scrivito_sdk/state';
 
@@ -224,6 +226,12 @@ export class ObjData {
 
   set(newState: ObjJson): void {
     failIfFrozen('Changing CMS content');
+
+    const previousData = loadableWithDefault(undefined, () => this.get());
+
+    if (previousData !== undefined) {
+      notifyObjWrite(this._objSpaceId, this._id, previousData);
+    }
 
     const [baseObjJson, widgetJson] = divideData(newState);
 
