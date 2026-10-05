@@ -147,6 +147,7 @@ export class BasicWidget implements ContentValueProvider {
   id(): string {
     this.failIfNotPersisted();
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     return this._id!;
   }
 
@@ -159,6 +160,7 @@ export class BasicWidget implements ContentValueProvider {
       throw new ScrivitoError('Widget was deleted, possibly by another user.');
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const [objClass] = this.attributesToBeSaved!._objClass;
     return objClass;
   }
@@ -166,6 +168,7 @@ export class BasicWidget implements ContentValueProvider {
   obj(): BasicObj {
     this.failIfNotPersisted();
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     return this._obj!;
   }
 
@@ -245,6 +248,7 @@ export class BasicWidget implements ContentValueProvider {
   persistInObjIfNecessary(obj: BasicObj): void {
     if (this.isPersisted()) return;
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const normalizedAttributes = this.attributesToBeSaved!;
     persistWidgets(obj, normalizedAttributes);
     const patch = {
@@ -261,6 +265,10 @@ export class BasicWidget implements ContentValueProvider {
 
   isPersisted(): boolean {
     return !!this._obj;
+  }
+
+  isOrphaned(): boolean {
+    return this.isPersisted() && !this.obj().widget(this.id());
   }
 
   onDidPersist(callback: DidPersistCallback): void {

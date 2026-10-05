@@ -217,6 +217,7 @@ function cssPropertiesForScrivitoBackground(
   }
 
   if (image instanceof Obj) {
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const basicObj = unwrapAppClass(image)!;
 
     if (isBinaryBasicObj(basicObj)) {

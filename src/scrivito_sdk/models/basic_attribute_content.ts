@@ -168,6 +168,7 @@ export function isWidgetAttributeValueAndType(
   if (valueAndType.length < 2) return false;
 
   const [value, typeInfo] = valueAndType;
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const [type] = typeInfo!;
   if (type !== 'widget') return false;
 
@@ -180,6 +181,7 @@ export function isWidgetlistAttributeValueAndType(
   if (valueAndType.length < 2) return false;
 
   const [value, typeInfo] = valueAndType;
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const [type] = typeInfo!;
   if (type !== 'widgetlist') return false;
 

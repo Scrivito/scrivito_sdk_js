@@ -12,7 +12,9 @@ export async function selectImageFromContentBrowser(): Promise<Obj | null> {
 
   const adoptUi = configuration.adoptUi;
   const uiDomain =
-    typeof adoptUi === 'string' ? adoptUi : 'https://edit.scrivito.com';
+    typeof adoptUi === 'string'
+      ? adoptUi
+      : 'https://web-builder.justrelate.com';
 
   const selectImageUrl = `${uiDomain}/${getInstanceId()}/selectImage~`;
 

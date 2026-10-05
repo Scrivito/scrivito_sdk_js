@@ -114,7 +114,7 @@ export class BasicSiteContext<
     const attributesForCreate = prepareAttributesForCreate(
       attributes,
       objClassName,
-      // Bang: objClassNameForCreate above ensures that it's a subclass of Obj
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- objClassNameForCreate above ensures that it's a subclass of Obj
       Schema.forClass(this.objClass)!,
     );
     const basicObj = createObjIn(
@@ -141,7 +141,7 @@ export class BasicSiteContext<
       );
     }
 
-    // Bang: objClassNameForCreate above ensures that it's a subclass of Obj
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- objClassNameForCreate above ensures that it's a subclass of Obj
     const schema = Schema.forClass(this.objClass)!;
     if (!schema.isBinary()) {
       throw new ArgumentError(

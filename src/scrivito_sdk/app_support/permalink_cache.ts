@@ -35,6 +35,7 @@ export function cacheObjForPermalink(
 
   if (!cache[siteId]) cache[siteId] = {};
 
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   cache[siteId]![permalink] = obj.id();
 }
 

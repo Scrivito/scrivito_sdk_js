@@ -81,6 +81,7 @@ export function provideDataClass(
   maybeParams?: FuncOrAsyncOrSync<ProvideDataClassParams>,
 ): DataClass {
   const name = typeof nameOrParams === 'string' ? nameOrParams : null;
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const params = typeof nameOrParams === 'string' ? maybeParams! : nameOrParams;
 
   if (name === 'Obj') {

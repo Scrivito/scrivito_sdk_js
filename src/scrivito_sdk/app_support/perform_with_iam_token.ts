@@ -9,8 +9,9 @@ import { ResultOrFail } from 'scrivito_sdk/client/token_authorization_provider';
 export async function performWithIamToken<T>(
   audience: string,
   callback: (token: string) => Promise<ResultOrFail<T>>,
+  { authViaInstance }: { authViaInstance?: string } = {},
 ): Promise<T> {
   return withLoginHandler(loginRedirectHandler, () =>
-    getTokenProvider({ audience }).authorizeAbstract(callback),
+    getTokenProvider({ audience, authViaInstance }).authorizeAbstract(callback),
   );
 }

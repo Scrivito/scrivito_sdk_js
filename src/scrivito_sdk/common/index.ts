@@ -7,6 +7,7 @@ export { docUrl } from 'scrivito_sdk/common/doc_url';
 export { ContextContainer } from 'scrivito_sdk/common/context_container';
 export { Deferred } from 'scrivito_sdk/common/deferred';
 export { sanitizeUrl } from 'scrivito_sdk/common/sanitize_url';
+export { parseUrl } from 'scrivito_sdk/common/parse_url';
 export {
   ArgumentError,
   InternalError,
@@ -57,7 +58,7 @@ export {
   uniqueErrorMessage,
 } from 'scrivito_sdk/common/unique_error_message';
 export { onReset } from 'scrivito_sdk/common/reset_callbacks';
-export { throttle } from 'scrivito_sdk/common/throttle';
+export { isThrottleEnabled, throttle } from 'scrivito_sdk/common/throttle';
 export {
   parseStringToDate,
   deserializeAsDate,
@@ -116,6 +117,7 @@ export { isStringArray } from 'scrivito_sdk/common/is_string_array';
 export { isEmptyValue } from 'scrivito_sdk/common/is_empty_value';
 export { computeAncestorPaths } from 'scrivito_sdk/common/compute_ancestor_paths';
 export { isLocalhostUrl } from 'scrivito_sdk/common/is_localhost_url';
+export { removeTrailingSlashes } from 'scrivito_sdk/common/remove_trailing_slashes';
 export {
   registerAsyncTask,
   setRegisterAsyncTaskHandler,

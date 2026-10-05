@@ -28,6 +28,11 @@ export function throttle<T extends unknown[]>(
   };
 }
 
+/** for throttling that cannot be expressed via `throttle`, e.g. inside a loop */
+export function isThrottleEnabled(): boolean {
+  return !throttleDisabled;
+}
+
 // For test purpose only
 export function enableThrottle(enabled: boolean): void {
   throttleDisabled = !enabled;

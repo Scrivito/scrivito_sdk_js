@@ -21,7 +21,7 @@ function handleAdoptUi(configuration: Configuration) {
     const appUrlForUi = appUrlForRedirectToCloudUi();
     if (appUrlForUi) {
       const cloudUiUrl =
-        adoptUi === true ? 'https://edit.scrivito.com' : adoptUi;
+        adoptUi === true ? 'https://web-builder.justrelate.com' : adoptUi;
       assignLocationCloudUi(cloudUiUrl, tenant, appUrlForUi);
       forceNavigationStateNotResponsible();
     }

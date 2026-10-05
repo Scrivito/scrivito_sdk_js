@@ -58,6 +58,7 @@ export function serialize(
         serializedAttributes[serializedName] = serializeAttribute(
           value,
           name,
+          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           typeInfo!,
         );
       }

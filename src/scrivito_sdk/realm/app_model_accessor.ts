@@ -52,8 +52,7 @@ export function updateAppAttributes(
     );
   }
 
-  // Bang: truthy appClass implies that model is neither Obj nor Widget itself.
-  // Every Subclass of Obj and Widget has a Schema.
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- truthy appClass implies that model is neither Obj nor Widget itself. Every Subclass of Obj and Widget has a Schema.
   const schema = Schema.forInstance(model)!;
   const attributesWithTypeInfo = unwrapAppAttributes(
     attributes,

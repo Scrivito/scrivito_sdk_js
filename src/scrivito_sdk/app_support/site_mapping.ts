@@ -7,6 +7,7 @@ import {
   docUrl,
   onReset,
   prettyPrint,
+  removeTrailingSlashes,
   throwNextTick,
 } from 'scrivito_sdk/common';
 
@@ -165,10 +166,6 @@ function removeQueryAndHash(url: string) {
   urlObj.search = '';
   urlObj.hash = '';
   return urlObj.href;
-}
-
-function removeTrailingSlashes(input: string) {
-  return input.replace(/([^/]|^)\/+$/, '$1');
 }
 
 function reportUnexpectedReturnValue(

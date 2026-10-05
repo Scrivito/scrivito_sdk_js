@@ -39,6 +39,7 @@ export function getUnstableSiteIdForObjId(objId: string) {
 }
 
 function getSiteIdForObj(obj: BasicObj): string | null {
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const siteId = getUnstableSiteIdForObjCallback!(wrapInAppClass(obj));
 
   if (typeof siteId === 'string' && siteId.length > 0) {

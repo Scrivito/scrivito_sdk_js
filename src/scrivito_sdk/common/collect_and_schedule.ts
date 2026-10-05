@@ -28,6 +28,7 @@ export function collectAndSchedule<Args extends unknown[]>(
       isScheduled = false;
 
       // ensure that lastArgs are forgotten quickly, to allow garbage collection
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const argsToProcess = lastArgs!;
       lastArgs = undefined;
 

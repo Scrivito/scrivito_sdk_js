@@ -98,8 +98,7 @@ export class Widget<
   ): AttributeValueOf<AttrDefs, AttributeName> {
     assertValidAttributeName(attributeName);
 
-    // Bang: TypeScript will display an error if the attribute in question does not have a
-    // corresponding attribute definition.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- TypeScript will display an error if the attribute in question does not have a corresponding attribute definition.
     return readAppAttribute(this, attributeName)!;
   }
 

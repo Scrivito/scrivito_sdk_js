@@ -666,6 +666,7 @@ export class BasicObj implements ContentValueProvider {
             if (!widget) return;
 
             memo.push(widget);
+            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             const widgetData = widgetPool[widgetId]!;
             this.collectWidgets(memo, widgetData, widgetPool, visitedWidgetIds);
           });

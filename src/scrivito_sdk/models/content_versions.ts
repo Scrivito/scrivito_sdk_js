@@ -6,11 +6,18 @@ import {
 } from 'scrivito_sdk/models';
 import { objSpaceScopeExcludingDeleted } from 'scrivito_sdk/models/obj_space_scope_excluding_deleted';
 
-export function versionsOnAllSites(obj: BasicObj): BasicObj[] {
+export function versionsOnAllSites(
+  obj: BasicObj,
+  limit: number | 'unbounded',
+): BasicObj[] {
   const contentId = obj.contentId();
   if (!contentId) return [];
 
-  return versionScope(obj).search().dangerouslyUnboundedTake();
+  const search = versionScope(obj).search();
+
+  return limit === 'unbounded'
+    ? search.dangerouslyUnboundedTake()
+    : search.take(limit);
 }
 
 export function countVersionsOnAllSites(obj: BasicObj): number {

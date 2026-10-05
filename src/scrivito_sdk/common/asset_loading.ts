@@ -8,6 +8,7 @@ export function loadCss(
   link.rel = 'stylesheet';
   link.href = url;
 
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   appendChild(targetDocument.head!, link);
 }
 
@@ -19,6 +20,7 @@ export function loadJs(
 
   script.src = url;
 
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   appendChild(targetDocument.head!, script);
 }
 

@@ -214,8 +214,7 @@ function buildPatchEntry<T, Resolution>(
   valueB: T | undefined,
   fnHandleBoth: () => Resolution,
 ): T | RemoveThisKey | Resolution {
-  // Note: the return type `undefined` is actually impossible,
-  // because `valueA` and `valueB` are not both undefined
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- Note: the return type `undefined` is actually impossible, because `valueA` and `valueB` are not both undefined
   if (valueA === undefined) return valueB!;
   if (valueB === undefined) return REMOVE_THIS_KEY;
 

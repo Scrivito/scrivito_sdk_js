@@ -5,6 +5,7 @@ import {
   ObjSpaceId,
   cmsRestApi,
   getWorkspaceId,
+  isWorkspaceObjSpaceId,
   retrieveObj,
 } from 'scrivito_sdk/client';
 import {
@@ -195,7 +196,10 @@ export class ObjBackendReplication implements ObjReplication {
   }
 
   private shouldAutoReplicate(): boolean {
-    return getWorkspaceId(this.objSpaceId) !== 'published';
+    return (
+      isWorkspaceObjSpaceId(this.objSpaceId) &&
+      this.objSpaceId[1] !== 'published'
+    );
   }
 
   private startReplication() {
@@ -205,6 +209,7 @@ export class ObjBackendReplication implements ObjReplication {
           this.scheduledReplication = true;
           this.initDeferredForRequest();
 
+          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           observeWritingPromise(this.currentRequestDeferred!.promise);
           nextTick(() => this.performThrottledReplication());
         }
@@ -226,6 +231,7 @@ export class ObjBackendReplication implements ObjReplication {
     try {
       const backendState = await this.replicateLocalStateToBackend(localState);
       this.handleBackendUpdate(localState, backendState);
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       this.currentRequestDeferred!.resolve();
       this.currentRequestDeferred = undefined;
       this.replicationActive.set(false);
@@ -235,6 +241,7 @@ export class ObjBackendReplication implements ObjReplication {
       if (!(error instanceof Error)) throw error;
 
       replicationErrorHandler?.(error);
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       this.currentRequestDeferred!.reject(error);
       this.currentRequestDeferred = undefined;
       this.replicationActive.set(false);
@@ -247,9 +254,7 @@ export class ObjBackendReplication implements ObjReplication {
     const patch = diffObjJson(this.backendState.get(), localState);
 
     return isEmpty(patch)
-      ? // bang:
-        // given the localState is not blank, the diff may be empty only if the
-        // backendState is similar (equal?) to the localState, i.e. not blank
+      ? // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- given the localState is not blank, the diff may be empty only if the backendState is similar (equal?) to the localState, i.e. not blank
         Promise.resolve(this.backendState.get()!)
       : this.replicatePatchToBackend(patch);
   }
@@ -303,6 +308,7 @@ export class ObjBackendReplication implements ObjReplication {
       throw new InternalError();
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     return this.localState.get()!;
   }
 

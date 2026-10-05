@@ -238,7 +238,7 @@ export class ObjData {
     this.baseData.set(baseObjJson);
     this.widgetData.set(widgetJson);
 
-    this._replication().notifyLocalState(newState);
+    this.replication().notifyLocalState(newState);
 
     if (objChangeNotification) objChangeNotification();
   }
@@ -272,7 +272,7 @@ export class ObjData {
   }
 
   finishSaving(): Promise<void> {
-    return this._replication().finishSaving();
+    return this.replication().finishSaving();
   }
 
   objSpaceId(): ObjSpaceId {
@@ -326,7 +326,7 @@ export class ObjData {
     return joined;
   }
 
-  private _replication() {
+  private replication() {
     return objReplicationPool.get(this._objSpaceId, this._id);
   }
 }

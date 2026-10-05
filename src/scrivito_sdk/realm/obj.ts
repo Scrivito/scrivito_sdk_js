@@ -253,8 +253,7 @@ export class Obj<AttrDefs extends AttributeDefinitions = AttributeDefinitions> {
   ): AttributeValueOf<AttrDefs, AttributeName> {
     assertValidAttributeName(attributeName);
 
-    // Bang: TypeScript will display an error if the attribute in question does not have a
-    // corresponding attribute definition.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- TypeScript will display an error if the attribute in question does not have a corresponding attribute definition.
     return readAppAttribute(this, attributeName)!;
   }
 
@@ -263,7 +262,9 @@ export class Obj<AttrDefs extends AttributeDefinitions = AttributeDefinitions> {
   }
 
   versionsOnAllSites(): Obj[] {
-    return wrapInAppClass(versionsOnAllSites(this._scrivitoPrivateContent));
+    return wrapInAppClass(
+      versionsOnAllSites(this._scrivitoPrivateContent, 'unbounded'),
+    );
   }
 
   versionOnSite(siteId: string): Obj | null {

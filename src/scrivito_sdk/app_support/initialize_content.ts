@@ -26,6 +26,7 @@ export function initialContentFor(
     }
 
     if (isWidget(attributeContent)) {
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       return wrapInAppClass(attributeContent._scrivitoPrivateContent!.copy());
     }
 

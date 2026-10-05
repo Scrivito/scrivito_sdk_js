@@ -35,6 +35,7 @@ function linkResolutionFor(objSpace: ObjSpaceId) {
     linkResolutions[objSpaceKey] = new LinkResolution(objSpace);
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   return linkResolutions[objSpaceKey]!;
 }
 

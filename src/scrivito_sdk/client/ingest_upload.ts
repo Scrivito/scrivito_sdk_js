@@ -12,15 +12,21 @@ interface IngestUploadPermission {
 }
 
 /** @public */
-export async function uploadFile(source: Blob): Promise<string> {
-  const permission = await requestUploadPermission();
+export async function uploadFile(
+  source: Blob,
+  toInstance?: string,
+): Promise<string> {
+  const permission = await requestUploadPermission(toInstance);
   await uploadToIngestService(permission, source);
-  return getFileId(permission.uploadId);
+  return getFileId(permission.uploadId, toInstance);
 }
 
-async function requestUploadPermission(): Promise<IngestUploadPermission> {
+async function requestUploadPermission(
+  instance?: string,
+): Promise<IngestUploadPermission> {
   return (await JrRestApi.get(
-    `${await getIngestServiceBasePath()}/upload-permission`,
+    `${await getIngestServiceBasePath(instance)}/upload-permission`,
+    authOptions(instance),
   )) as IngestUploadPermission;
 }
 
@@ -56,16 +62,21 @@ async function uploadToIngestService(
   throw new RequestFailedError('Binary upload failed after maximum retries');
 }
 
-async function getFileId(uploadId: string): Promise<string> {
+async function getFileId(uploadId: string, instance?: string): Promise<string> {
   const {
     results: [result],
-  } = (await JrRestApi.get(`${await getIngestServiceBasePath()}/file`, {
+  } = (await JrRestApi.get(`${await getIngestServiceBasePath(instance)}/file`, {
     params: { upload_id: uploadId },
+    ...authOptions(instance),
   })) as { results: { id: string }[] };
 
   return result.id;
 }
 
-async function getIngestServiceBasePath() {
-  return `ingest/instance/${await fetchConfiguredTenant()}`;
+async function getIngestServiceBasePath(instance?: string) {
+  return `ingest/instance/${instance ?? (await fetchConfiguredTenant())}`;
+}
+
+function authOptions(instance?: string) {
+  return instance ? { authViaInstance: instance } : undefined;
 }

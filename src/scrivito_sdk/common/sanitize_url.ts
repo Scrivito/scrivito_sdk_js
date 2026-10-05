@@ -1,3 +1,5 @@
+import { parseUrl } from 'scrivito_sdk/common';
+
 export function sanitizeUrl(rawUrl: string): string {
   const url = rawUrl.trim();
 
@@ -12,7 +14,7 @@ export function sanitizeUrl(rawUrl: string): string {
 
   if (url.includes('.')) {
     const httpsUrl = `https://${url}`;
-    const hostname = URL.parse(httpsUrl)?.hostname;
+    const hostname = parseUrl(httpsUrl)?.hostname;
     if (hostname && !hostname.includes('_')) return httpsUrl;
   }
 

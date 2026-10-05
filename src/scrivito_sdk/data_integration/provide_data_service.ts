@@ -1,7 +1,11 @@
 import upperFirst from 'lodash-es/upperFirst';
 
 import { fetchJson, getTokenProvider } from 'scrivito_sdk/client';
-import { ArgumentError, logInfo } from 'scrivito_sdk/common';
+import {
+  ArgumentError,
+  logInfo,
+  removeTrailingSlashes,
+} from 'scrivito_sdk/common';
 import {
   DataClass,
   getDataClass,
@@ -25,7 +29,7 @@ export async function provideDataService(
   const namespace = options?.namespace ?? '';
   registerNamespace(namespace);
 
-  const normalizedBaseUrl = baseUrl.replace(/\/+$/, '');
+  const normalizedBaseUrl = removeTrailingSlashes(baseUrl);
   const resources = await fetchAndValidateManifest(normalizedBaseUrl);
 
   return resources.reduce<DataClass[]>((dataClasses, resourcePath) => {

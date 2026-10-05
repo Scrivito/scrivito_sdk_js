@@ -115,6 +115,7 @@ function ensureHistory(): void {
 
 function getHistory(): HistoryV4 | HistoryV5 {
   ensureHistory();
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   return currentHistory!;
 }
 

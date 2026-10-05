@@ -26,6 +26,7 @@ import {
   ScrivitoError,
   buildQueryString,
   currentOrigin,
+  parseUrl,
   toUrlResource,
 } from 'scrivito_sdk/common';
 import { BasicObj } from 'scrivito_sdk/models';
@@ -220,7 +221,7 @@ function joinUri(
 ) {
   const urlString = path === '/' ? baseUrl : `${baseUrl}${path}`;
 
-  const url = URL.parse(urlString);
+  const url = parseUrl(urlString);
   if (!url) return urlString;
 
   if (typeof query === 'string' && query !== '?') url.search = query;
@@ -288,7 +289,7 @@ export function ensureRoutingDataAvailable(basicPage: BasicObj) {
 }
 
 export function isOriginLocal(url: string): boolean {
-  const parsedUrl = URL.parse(url);
+  const parsedUrl = parseUrl(url);
   return !parsedUrl || parsedUrl.origin === currentOrigin();
 }
 
