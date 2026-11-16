@@ -34,6 +34,7 @@ const loadableCollection = createLoadableCollection<
   CollectionKey
 >({
   name: 'externaldata',
+  getOfflineStorePartition: ([classIdentifier]) => classIdentifier,
   loadElement: ([classIdentifier, dataId]) => ({
     loader: () => getViaDataConnection(classIdentifier, dataId),
     skipOfflineHandling: shouldSkipOfflineHandlingFor(classIdentifier),
@@ -41,7 +42,8 @@ const loadableCollection = createLoadableCollection<
 });
 
 export function findInExternalDataOfflineStore(
+  dataClass: string,
   selector: (data: CollectionData, key: CollectionKey) => boolean,
 ) {
-  return loadableCollection.findValuesInOfflineStore(selector);
+  return loadableCollection.findValuesInOfflineStore(selector, dataClass);
 }

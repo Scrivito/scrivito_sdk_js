@@ -1,6 +1,7 @@
 import {
   AsyncTaskTracker,
   Deferred,
+  InternalError,
   computeCacheKey,
   getScrivitoVersion,
   registerAsyncTask,
@@ -9,17 +10,25 @@ import {
 const writeTracker = new AsyncTaskTracker();
 
 export class OfflineStore<KeyType, ValueType> {
-  constructor(private storeName: string) {}
+  constructor(
+    private storeName: string,
+    // splits the store into a separate cache per partition key, so findValues
+    // does not have to scan unrelated entries
+    private getPartition?: (key: KeyType) => string,
+  ) {}
 
   getEntry(key: KeyType): StoreEntry<ValueType> {
-    return new StoreEntry(this.storeName, key);
+    return new StoreEntry(this.storeNameForKey(key), key);
   }
 
   /** find values in the cache that satisfy the given selector */
   async findValues(
     selector: (data: ValueType, key: KeyType) => boolean,
+    partition?: string,
   ): Promise<Array<[ValueType, KeyType]>> {
-    const cache = await cacheFor(this.storeName);
+    if (this.getPartition && partition === undefined) throw new InternalError();
+
+    const cache = await cacheFor(this.partitionedStoreName(partition));
     const cacheKeys = await cache.keys();
 
     const results = await Promise.all(
@@ -38,6 +47,16 @@ export class OfflineStore<KeyType, ValueType> {
     );
 
     return results.filter(isNotUndefined);
+  }
+
+  private storeNameForKey(key: KeyType): string {
+    return this.partitionedStoreName(this.getPartition?.(key));
+  }
+
+  private partitionedStoreName(partition?: string): string {
+    return partition === undefined
+      ? this.storeName
+      : `${this.storeName}-${partition}`;
   }
 }
 

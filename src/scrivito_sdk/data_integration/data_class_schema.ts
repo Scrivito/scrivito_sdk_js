@@ -43,8 +43,7 @@ export interface NormalizedDataAttributeDefinitions {
 }
 
 export type NormalizedDataAttributeDefinition =
-  | [DataAttributeDefinitionWithOptionalConfig, object]
-  | NormalizedDataAttributeDefinitionWithConfig;
+  NormalizedDataAttributeDefinitionWithConfig;
 
 export type NormalizedDataAttributeDefinitionWithConfig = {
   [T in keyof NormalizedDataAttributeConfigs]: [

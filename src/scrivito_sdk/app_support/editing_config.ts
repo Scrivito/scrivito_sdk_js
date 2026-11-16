@@ -1,5 +1,9 @@
-import type { ComponentType, JSX } from 'react';
+import type { Component, FunctionComponent, JSX } from 'react';
 
+import {
+  CustomPageComponentProps,
+  CustomWidgetComponentProps,
+} from 'scrivito_sdk/app_support/custom_component_props';
 import { ValidationsConfig } from 'scrivito_sdk/app_support/validations_config';
 import { Binary } from 'scrivito_sdk/models';
 import {
@@ -231,10 +235,10 @@ type ToolbarButton =
 // This covers loadable components as well, see
 // https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/loadable__component/index.d.ts
 type ExtensionComponent =
-  | ComponentType<{ obj: Obj }>
-  | ComponentType<{ page: Obj }>
-  | ComponentType<{ widget: Widget }>
-  | ComponentType<{ obj: Obj } | { page: Obj } | { widget: Widget }>;
+  | FunctionComponent<CustomPageComponentProps>
+  | (new (props: CustomPageComponentProps) => Component)
+  | FunctionComponent<CustomWidgetComponentProps>
+  | (new (props: CustomWidgetComponentProps) => Component);
 
 interface InitialContent {
   [attributeName: string]: AttributeValue | AttributeValueFunction;

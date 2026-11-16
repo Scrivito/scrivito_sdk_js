@@ -32,6 +32,7 @@ export function createLoadableCollection<
   LoaderHintType = undefined,
 >(params: {
   name?: string;
+  getOfflineStorePartition?: (key: KeyType) => string;
   loadElement: LoadElementCallback<LoadableType, KeyType, LoaderHintType>;
 }): LoadableCollection<LoadableType, KeyType, LoaderHintType> {
   return new LoadableCollectionImpl(params);
@@ -55,9 +56,11 @@ class LoadableCollectionImpl<
 
   constructor({
     name,
+    getOfflineStorePartition,
     loadElement,
   }: {
     name?: string;
+    getOfflineStorePartition?: (key: KeyType) => string;
     loadElement: LoadElementCallback<LoadableType, KeyType, LoaderHintType>;
   }) {
     this.name = name;
@@ -65,7 +68,10 @@ class LoadableCollectionImpl<
     this.loadElement = loadElement;
     if (name) {
       register(name, this);
-      this.offlineStore = new OfflineStore<KeyType, LoadableType>(name);
+      this.offlineStore = new OfflineStore<KeyType, LoadableType>(
+        name,
+        getOfflineStorePartition,
+      );
     }
   }
 
@@ -112,10 +118,11 @@ class LoadableCollectionImpl<
 
   async findValuesInOfflineStore(
     selector: (data: LoadableType, key: KeyType) => boolean,
+    partition?: string,
   ): Promise<Array<[LoadableType, KeyType]>> {
     if (!this.offlineStore) throw new InternalError();
 
-    return this.offlineStore.findValues(selector);
+    return this.offlineStore.findValues(selector, partition);
   }
 }
 

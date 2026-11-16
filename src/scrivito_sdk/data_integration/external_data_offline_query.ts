@@ -26,9 +26,9 @@ export async function queryExternalDataOfflineStore([
   boolean | undefined,
 ]): Promise<{ results: string[]; count: number }> {
   const collection = await findInExternalDataOfflineStore(
-    (data, [dataClass, id]) => {
+    wantedDataClass,
+    (data, [, id]) => {
       if (data === null) return false;
-      if (dataClass !== wantedDataClass) return false;
 
       return isMatchForFilters(id, data, filters);
     },

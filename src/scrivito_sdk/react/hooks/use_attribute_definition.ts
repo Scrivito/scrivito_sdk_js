@@ -1,7 +1,7 @@
 import { NormalizedDataAttributeDefinition } from 'scrivito_sdk/data_integration';
 import { useData } from 'scrivito_sdk/react/hooks/use_data';
 
-type EmptyDataAttributeDefinition = [undefined, object];
+type EmptyDataAttributeDefinition = [undefined, { title?: never }];
 
 /** @public */
 export function useAttributeDefinition():

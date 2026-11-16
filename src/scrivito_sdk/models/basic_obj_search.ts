@@ -65,7 +65,7 @@ export const FULL_TEXT_OPERATORS: FullTextSearchOperator[] = [
   'matches',
 ];
 
-export const OPERATORS: SearchOperator[] = [
+export const OPERATORS = [
   'contains',
   'containsPrefix',
   'matches',
@@ -75,7 +75,7 @@ export const OPERATORS: SearchOperator[] = [
   'isLessThan',
   'linksTo',
   'refersTo',
-];
+] as const satisfies readonly SearchOperator[];
 const NEGATABLE_OPERATORS: SearchOperator[] = [
   'equals',
   'startsWith',
@@ -444,7 +444,7 @@ function convertOperator(operator: SearchOperator): BackendSearchOperator {
   return underscore(operator) as BackendSearchOperator;
 }
 
-function explainValidOperators(operators: string[]): string {
+function explainValidOperators(operators: readonly string[]): string {
   return `Valid operators are ${operators.join(', ')}.`;
 }
 
